@@ -1,0 +1,56 @@
+{
+    "info": {
+      "name": "User Onboarding Service",
+      "_postman_id": "c2f4f6a7-1234-5678-9101-onboarding",
+      "description": "Postman collection for User Onboarding Microservice (Business registration, email verification)",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+      {
+        "name": "Register Business",
+        "request": {
+          "method": "POST",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"name\": \"Test Business\",\n  \"email\": \"test@example.com\"\n}"
+          },
+          "url": {
+            "raw": "http://localhost:3000/api/register",
+            "protocol": "http",
+            "host": ["localhost"],
+            "port": "3000",
+            "path": ["api", "register"]
+          }
+        },
+        "response": []
+      },
+      {
+        "name": "Verify Email (replace token)",
+        "request": {
+          "method": "GET",
+          "header": [],
+          "url": {
+            "raw": "http://localhost:3000/api/verify-email/{{token}}",
+            "protocol": "http",
+            "host": ["localhost"],
+            "port": "3000",
+            "path": ["api", "verify-email", "{{token}}"]
+          }
+        },
+        "response": []
+      }
+    ],
+    "variable": [
+      {
+        "key": "token",
+        "value": "replace-with-your-token"
+      }
+    ]
+  }
+  
